@@ -1,0 +1,20 @@
+export default function handler(req, res) {
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', '*');
+    return res.status(200).end();
+  }
+
+  const now = new Date();
+  const currentDate = now.toLocaleDateString("nl-NL", { timeZone: "Europe/Amsterdam" });
+  const currentTime = now.toLocaleTimeString("nl-NL", { timeZone: "Europe/Amsterdam" });
+
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Content-Type', 'application/json');
+
+  res.status(200).json({
+    currentDate,
+    currentTime
+  });
+}
